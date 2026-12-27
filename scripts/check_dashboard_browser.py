@@ -90,6 +90,25 @@ class Browser:
     def text(self, css):
         return self.command("GET", "/element/" + self.element(css) + "/text")
 
+    def wait_for_text(self, css, expected, timeout=10):
+        """Wait for the new document and expected rendered text after navigation."""
+        deadline = time.monotonic() + timeout
+        last = None
+        while time.monotonic() < deadline:
+            try:
+                last = self.script(
+                    "const e=document.querySelector(arguments[0]); "
+                    "return document.readyState==='complete' && e ? e.innerText : null;", css)
+                if last is not None and expected in last:
+                    return last
+            except RuntimeError as error:
+                # Navigation can temporarily invalidate the current document.
+                if not any(token in str(error) for token in
+                           ("stale element reference", "execution context", "target frame detached")):
+                    raise
+            time.sleep(0.1)
+        raise AssertionError(f"Timed out waiting for {expected!r} in {css!r}; last text: {last!r}")
+
     def screenshot(self, directory, filename):
         if directory is None:
             return
@@ -177,10 +196,10 @@ def test_workflow(browser, origin, screenshots):
 
     browser.enter('input[name="q"]', "C00007")
     browser.click('form.filters button')
-    assert "1 matching records" in browser.text("main")
+    browser.wait_for_text("main", "1 matching records")
     assert browser.text("tbody a") == "C00007"
     browser.click('tbody a')
-    assert browser.text("h1").startswith("C00007")
+    assert browser.wait_for_text("h1", "C00007").startswith("C00007")
     assert "Source trace: L0640" in browser.text("main")
     surname = browser.script("""
         const row = [...document.querySelectorAll('.compare tbody tr')]
@@ -195,10 +214,10 @@ def test_workflow(browser, origin, screenshots):
     browser.click('select[name="decision"] option[value="verify"]')
     browser.enter('textarea[name="note"]', note)
     browser.click('form.form button')
-    assert note in browser.text(".history")
+    browser.wait_for_text(".history", note)
     assert "Needs verification" in browser.text(".history")
     browser.click('nav a[href="/audit"]')
-    history = browser.text(".history")
+    history = browser.wait_for_text(".history", "C00007")
     assert "C00007" in history and note in history and "Needs verification" in history
     print("PASS: filter, source comparison, review decision and history in Chrome")
 
@@ -208,12 +227,12 @@ def test_workflow(browser, origin, screenshots):
     assert browser.text(".stat b") == "700"
     browser.enter('input[name="q"]', "C00004")
     browser.click('form.filters button')
-    assert "1 matching records" in browser.text("main")
+    browser.wait_for_text("main", "1 matching records")
     browser.click('tbody a')
-    assert "Other records with this email" in browser.text("main")
+    browser.wait_for_text("main", "Other records with this email")
     layout(browser, 390)
     browser.click('a[href="/record?id=C00522"]')
-    assert browser.text("h1").startswith("C00522")
+    assert browser.wait_for_text("h1", "C00522").startswith("C00522")
     layout(browser, 390)
     print("PASS: narrow viewport filter and duplicate-candidate navigation")
 
