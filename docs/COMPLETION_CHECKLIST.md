@@ -26,6 +26,19 @@ The CRM reconciliation is a reproducible fictional-data exercise. The n8n workfl
 - [ ] Record a sanitized demonstration of test execution
 - [ ] Before any public exposure, implement webhook authentication, permission/consent controls and an operational logging/retention plan
 
+## Local CRM demonstration
+
+- [x] Add a local browser interface using the existing reconciliation rules.
+- [x] Search and filter review records, inspect source traces and follow duplicate candidates.
+- [x] Save proposed decisions and retain local review history without editing either input file.
+- [x] Test the dashboard HTTP routes, local database persistence and source-file integrity.
+- [x] Exercise ten offline intake scenarios against an in-memory CRM, including the concurrency risk.
+- [x] Provide a single verification command: `python scripts/verify_portfolio.py`.
+- [x] Verify Chrome desktop (1440px) and narrow-screen (390px) layouts and interactions. Inspect the overview and source-comparison screenshots. [Passing browser and regression run](https://github.com/AthertHa-FinOps/crm-automation-data-quality-portfolio/actions/runs/52033932688).
+- [ ] Record a personal walkthrough for an interview or portfolio demonstration.
+
+See the [dashboard guide](../04-local-demo/README.md) and [offline scenarios](../01-lead-to-crm-automation/evidence/OFFLINE-SCENARIOS.md). These checks do not complete the personal review or live HubSpot integration above.
+
 ## Power Automate
 
 The [Power Automate translation](../03-power-automate/README.md) is a design reference outside the completed CRM data-quality scope. It should remain labelled as unimplemented unless an executable flow is actually built and tested.

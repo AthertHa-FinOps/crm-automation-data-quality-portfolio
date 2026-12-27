@@ -1,8 +1,8 @@
-# Power Automate — Lead Intake Design
+# Power Automate lead-intake design
 
-**Status: conceptual translation and planned test cases. No executable flow has been created or tested.**
+Design reference and planned test cases. No executable flow has been built or tested.
 
-This design compares an n8n lead intake idea with a possible Microsoft Forms → Excel Online/SharePoint → notification implementation.
+This is a proposed Power Automate version of the n8n lead-intake workflow. It would use Microsoft Forms for intake, Excel Online or SharePoint for the contact list, and email for notifications.
 
 | Processing step | Proposed Power Automate component |
 |---|---|
@@ -23,4 +23,4 @@ This design compares an n8n lead intake idea with a possible Microsoft Forms →
 | Uppercase email | Normalization verified against stored record |
 | API/connector failure | Error path confirmed in run history |
 
-No observed results are claimed. A real test also requires checking connector availability/licensing, permissions, duplicate race conditions and handling of private customer data. Do not claim paid Power Automate implementation or a functioning cloud flow on the basis of this document.
+Before a real test, check connector availability and licensing, permissions, duplicate race conditions and handling of private customer data. The design does not establish paid Power Automate implementation experience or a working cloud flow.

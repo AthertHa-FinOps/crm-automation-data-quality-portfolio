@@ -1,10 +1,22 @@
-# CRM contact-data reconciliation
+# CRM automation and contact-data reconciliation
 
-**Hans Atherton | Self-directed work sample | Fictional records**
+Hans Atherton | Self-directed work sample | Fictional records
 
-A read-only comparison of 700 source leads with a 733-row CRM-style export. The review identifies conflicting details and possible duplicates, keeps the original rows intact, and provides source links where a unique email match exists.
+This portfolio compares 700 source leads with a 733-row CRM export. The Python script flags possible duplicates, inconsistent contact details and missing information. It preserves the original records and links to the source row when there is exactly one normalized email match.
 
-## Verified sample results
+## Run the local demo
+
+From the repository root, with Python 3.10 or later:
+
+```sh
+python 04-local-demo/app.py
+```
+
+Open http://127.0.0.1:8765/. Search for `C00007` to compare a conflicting surname, or `C00004` to find a duplicate candidate. Record a proposed review action and see it in the history. Notes go into a separate local SQLite database; the original CSV files stay unchanged.
+
+[Dashboard guide](04-local-demo/README.md) · [Case study](CRM_CASE_STUDY.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md)
+
+## Sample results
 
 | Control | Result |
 |---|---:|
@@ -14,7 +26,7 @@ A read-only comparison of 700 source leads with a 733-row CRM-style export. The 
 | Repeated-email groups | 40 groups of two, covering 80 rows |
 | CRM rows with one source-email match | 687 |
 
-This deliberately defect-heavy dataset is **not** a measured business error rate or evidence of detection accuracy on unseen contacts. The generator explains the row counts: **700 source − 40 omitted + 40 copied CRM rows + 18 CRM-only rows without email + 15 CRM-only rows with email = 733**. See the [manager summary](docs/OPERATIONS_BRIEF.md) for the flag breakdown and [count reconciliation](docs/COUNT_RECONCILIATION.md) for differing email-match definitions.
+The dataset was designed to contain errors. These numbers do not measure a business's error rate or detection accuracy on unseen contacts. The generator starts with 700 leads, omits 40, copies 40 CRM rows, adds 18 CRM-only rows without email and adds 15 CRM-only rows with email. That produces 733 CRM rows. See the [manager summary](docs/OPERATIONS_BRIEF.md) for the flag breakdown and [count reconciliation](docs/COUNT_RECONCILIATION.md) for how the Python and SQL email-match counts differ.
 
 ## Three sample exceptions
 
@@ -24,20 +36,24 @@ This deliberately defect-heavy dataset is **not** a measured business error rate
 | [C00016](docs/REVIEW_DECISIONS.md) | CRM phone `416-555-0598`; source L0315 says `416-555-3858` | Ask the record owner to confirm the current number |
 | [C00004 / C00522](docs/REVIEW_DECISIONS.md) | Both share one normalized email and source L0419 | Check identity and inquiry history; do not merge on email alone |
 
-The script creates `matched_source_id` only for a unique source-email match. **Matching email does not prove identity or authorize a CRM change.** These are proposed actions, not completed personal review decisions.
+The script fills in `matched_source_id` only when there is a unique source-email match. Use it to look up the original lead. A shared email address does not establish identity or authorize a CRM change. The examples are suggested follow-up actions; the personal review remains pending.
 
 [Review CSV](02-crm-data-quality/outputs/crm_review.csv) · [Control report](02-crm-data-quality/outputs/control_report.md) · [Data standards and review SOP](docs/DATA_STANDARDS.md) · [Python code](02-crm-data-quality/run_analysis.py)
 
-## Tested work and limits
+## Testing and integration status
 
-The Python review and ten SQLite cross-checks run on the same synthetic files. Tests check preservation of original fields, source links, ambiguous matches, duplicate candidates, conflicting values and rejection of blank/duplicate IDs. [GitHub Actions](.github/workflows/data-quality-tests.yml) verifies the code and regenerated outputs.
+Python and ten SQLite cross-checks use the same synthetic files. Tests cover preservation of original fields, source links, ambiguous matches, possible duplicates, conflicting values and rejection of blank or duplicate IDs. [GitHub Actions](.github/workflows/data-quality-tests.yml) verifies the code and regenerated outputs.
 
-The separate [n8n prototype](01-lead-to-crm-automation/README.md) has one observed local test: a fictional lead without an email correctly returned **HTTP 422 / `MISSING_EMAIL`** ([T03 record](01-lead-to-crm-automation/evidence/T03-2026-11-03.md)). HubSpot create/update actions are not verified. Power Automate remains a design exercise, not a working integration.
+A separate [n8n prototype](01-lead-to-crm-automation/README.md) received a fictional lead without an email and returned HTTP 422 / `MISSING_EMAIL` in a local run ([T03 record](01-lead-to-crm-automation/evidence/T03-2026-11-03.md)). The [offline workflow harness](01-lead-to-crm-automation/evidence/OFFLINE-SCENARIOS.md) also executes workflow branches against an in-memory CRM. It tests creation, updates, invalid inputs, ambiguous results, retries and failed writes. HubSpot create/update actions remain unverified. Power Automate is a design exercise; no working integration has been built.
 
 ## Relevant paid work
 
-At **HOOPP (June 2005–June 2008)**, I was a **Project Associate / Analyst (Contract)** in QRM on pension-system defect-remediation projects associated with a migration. I audited affected accounts, recalculated pension figures, compared records with payments to pensioners, and worked through peer review. Since 2012, my real estate work has involved checking agreements, amendments, identity documents and financial records, then resolving discrepancies before deadlines.
+At HOOPP (June 2005 to June 2008), I was a Project Associate / Analyst (Contract) in QRM, working on pension-system defect remediation related to a migration. I audited affected accounts, recalculated pension figures, compared records with payments to pensioners and worked through peer review.
 
-These responsibilities inform the review process; they are not paid CRM administration. AI assisted with the fictional dataset, scripts, proposed actions and documentation. Automated tests are reproducible; the proposed case dispositions are not presented as my independent adjudications. No real customer data, approved CRM corrections or live HubSpot deployment is claimed.
+Since 2012, my real estate work has involved checking agreements, amendments, identity documents and financial records, then resolving discrepancies before deadlines. The portfolio applies similar review principles to fictional CRM data. It does not represent paid CRM administration.
 
-**Reproduce:** `python 02-crm-data-quality/run_analysis.py` and `python -m unittest discover -s 02-crm-data-quality/tests -v`.
+AI assisted with the fictional dataset, scripts, proposed actions and documentation. The automated tests can be rerun. The sample case dispositions have not been independently adjudicated by me, and no real customer data, approved CRM corrections or live HubSpot deployment are included.
+
+## Reproduce the results
+
+With Python and Node.js installed, run `python scripts/verify_portfolio.py` to regenerate the reconciliation output, run all test suites and check the input and output files for changes. No credentials or external CRM service are needed.
