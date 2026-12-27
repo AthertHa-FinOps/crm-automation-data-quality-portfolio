@@ -9,6 +9,9 @@
 - Workflow contract checks inspect the n8n export and execute its validation Code node in isolation. Separately, the [T03 local test](01-lead-to-crm-automation/evidence/T03-2026-11-03.md) demonstrated HTTP 422 for a missing-email lead in n8n. Neither the automated checks nor T03 tested HubSpot.
 - [GitHub Actions](https://github.com/AthertHa-FinOps/crm-automation-data-quality-portfolio/actions/workflows/data-quality-tests.yml) records execution of the automated repository tests. Review the specific commit's run before describing its status.
 
+- The [local CRM console](04-local-demo/README.md) runs the existing reconciliation rules, supports record filters and source comparison, and saves proposed decisions in a separate SQLite database.
+- The [offline scenario tests](01-lead-to-crm-automation/evidence/OFFLINE-SCENARIOS.md) execute the export's expressions and routing against a mock CRM. The mock reproduces a concurrent-create risk; live HubSpot behavior remains unverified.
+
 ## Remaining limitations
 
 - The CRM records are deliberately fictional and defect-heavy; they provide no real-world error-rate estimate.
@@ -18,6 +21,8 @@
 - The n8n notification is a placeholder, its execution log is not durable, and parallel create operations are not proven idempotent.
 - AI assistance contributed to code, fictional data, documentation and suggested review actions. The [personal review log](docs/MANUAL_REVIEW.md) has not been completed.
 - No original client data, real credentials or paid CRM implementation are presented. A current-file string scan cannot establish what was present throughout the full Git history.
+
+- The dashboard is a local, single-user demo. Its review history is not a production security audit log. The HTTP tests verify the routes and stored decisions; visual browser verification remains outstanding.
 
 ## Recruiter assessment of the evidence
 

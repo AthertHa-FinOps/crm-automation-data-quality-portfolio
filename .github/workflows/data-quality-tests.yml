@@ -18,14 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check workflow node contracts and response paths
-        run: node --test 01-lead-to-crm-automation/tests/workflow_contract.test.mjs
+      - name: Check offline lead-intake scenarios
+        run: node --test 01-lead-to-crm-automation/tests/*.test.mjs
       - name: Run non-destructive data review
         run: python 02-crm-data-quality/run_analysis.py
       - name: Validate local-only lead test client
         run: python -m unittest discover -s 01-lead-to-crm-automation/tests -v
       - name: Check record controls
         run: python -m unittest discover -s 02-crm-data-quality/tests -v
+      - name: Verify local application and review audit trail
+        run: python -m unittest discover -s 04-local-demo/tests -v
       - name: Validate output snapshots
         run: |
           python - <<'PY'

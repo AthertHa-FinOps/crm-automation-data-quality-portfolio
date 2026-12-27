@@ -384,7 +384,7 @@
         "conditions": {
           "boolean": [
             {
-              "value1": "={{ $json.total === 0 ? Array.isArray($json.results) && $json.results.length === 0 : $json.total === 1 && Array.isArray($json.results) && $json.results.length === 1 && !!$json.results[0]?.id }}",
+              "value1": "={{ $json.total === 0 ? Array.isArray($json.results) && $json.results.length === 0 : $json.total === 1 && Array.isArray($json.results) && $json.results.length === 1 && typeof $json.results[0]?.id === 'string' && /^[0-9]+$/.test($json.results[0].id) }}",
               "value2": true
             }
           ]
@@ -403,7 +403,7 @@
         "conditions": {
           "boolean": [
             {
-              "value1": "={{ typeof $json.id === 'string' && $json.id.length > 0 }}",
+              "value1": "={{ typeof $json.id === 'string' && /^[0-9]+$/.test($json.id) }}",
               "value2": true
             }
           ]
@@ -422,7 +422,7 @@
         "conditions": {
           "boolean": [
             {
-              "value1": "={{ typeof $json.id === 'string' && $json.id.length > 0 }}",
+              "value1": "={{ typeof $json.id === 'string' && /^[0-9]+$/.test($json.id) }}",
               "value2": true
             }
           ]

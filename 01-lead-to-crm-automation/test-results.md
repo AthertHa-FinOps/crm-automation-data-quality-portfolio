@@ -22,6 +22,8 @@
 
 GitHub Actions runs Python structural checks, isolated JavaScript validation/route tests, CRM reconciliation tests and repository validation. These do not call HubSpot or execute the n8n workflow. See [workflow run history](https://github.com/AthertHa-FinOps/crm-automation-data-quality-portfolio/actions/workflows/data-quality-tests.yml).
 
+The [offline scenario results](evidence/OFFLINE-SCENARIOS.md) document a separate ten-test simulation against an in-memory CRM. They do not fill the live-runtime result cells above.
+
 ## Observations and remaining integration evidence
 
 The initial webhook request returned HTTP 404 (`lead-intake` not registered while the temporary test listener was inactive). After the listener was restarted, the same missing-email request returned the expected HTTP 422. The 404 was a test-listener setup issue, not a reported validation failure.
