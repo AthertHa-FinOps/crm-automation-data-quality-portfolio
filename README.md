@@ -48,7 +48,7 @@ A separate [n8n prototype](01-lead-to-crm-automation/README.md) received a ficti
 
 ## Relevant paid work
 
-At HOOPP (June 2005 to June 2008), I was a Project Associate / Analyst (Contract) in QRM, working on pension-system defect remediation related to a migration. I audited affected accounts, recalculated pension figures, compared records with payments to pensioners and worked through peer review.
+At HOOPP (June 2005 to June 2008), I was a Project Analyst (Contract) in QRM, working on pension-system defect remediation related to a migration. I audited affected accounts, recalculated pension figures, compared records with payments to pensioners and worked through peer review.
 
 Since 2012, my real estate work has involved checking agreements, amendments, identity documents and financial records, then resolving discrepancies before deadlines. The portfolio applies similar review principles to fictional CRM data. It does not represent paid CRM administration.
 
