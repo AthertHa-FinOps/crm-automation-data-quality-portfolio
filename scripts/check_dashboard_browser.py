@@ -184,7 +184,7 @@ def test_workflow(browser, origin, screenshots):
     assert "Source trace: L0640" in browser.text("main")
     surname = browser.script("""
         const row = [...document.querySelectorAll('.compare tbody tr')]
-            .find(r => r.querySelector('th').innerText === 'Last Name');
+            .find(r => r.querySelector('th').textContent.trim() === 'Last Name');
         return row && {original: row.cells[1].innerText, source: row.cells[2].innerText,
           shaded: row.classList.contains('diff')};
     """)
