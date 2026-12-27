@@ -33,4 +33,6 @@ python -m unittest discover -s 04-local-demo/tests -v
 
 The tests start a temporary local server and database. They verify record counts, search, filtering, source comparison, review history, input rejection, HTML escaping and unchanged source-file hashes.
 
+The GitHub workflow also runs a browser smoke test using Chrome and ChromeDriver on its standard runner. It checks the desktop and narrow-screen layouts, filtering, source comparison, duplicate links and saving a local decision. To repeat it on a machine that already has Chrome and ChromeDriver, run `python scripts/check_dashboard_browser.py`.
+
 This is a single-user portfolio demonstration using fictional records. It does not connect to HubSpot or run an n8n workflow. It does not provide production authentication, multi-user permissions or a tamper-proof audit log.

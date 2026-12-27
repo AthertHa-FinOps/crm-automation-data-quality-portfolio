@@ -119,6 +119,13 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/record?id=unknown")[0], 404)
         self.assertEqual(len(self.app.history(crm_id)), count)
 
+    def test_malformed_request_target(self):
+        for target in ("http://[bad", "http://example.com/record?id=C00001"):
+            status, _, body = self.request("GET", target, headers={"Host": f"127.0.0.1:{self.port}"})
+            self.assertEqual(status, 400)
+            self.assertIn("Invalid request target.", body)
+        self.assertEqual(self.request("GET", "/record?id=C00001")[0], 200)
+
     def test_review_notes_persist(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "review.sqlite3"

@@ -34,7 +34,8 @@ The CRM reconciliation is a reproducible fictional-data exercise. The n8n workfl
 - [x] Test the dashboard HTTP routes, local database persistence and source-file integrity.
 - [x] Exercise ten offline intake scenarios against an in-memory CRM, including the concurrency risk.
 - [x] Provide a single verification command: `python scripts/verify_portfolio.py`.
-- [ ] Complete a visual browser walkthrough and record it on a machine with a working browser.
+- [ ] Verify the browser smoke test on the candidate revision; inspect the resulting synthetic screenshots.
+- [ ] Record a personal walkthrough for an interview or portfolio demonstration.
 
 See the [dashboard guide](../04-local-demo/README.md) and [offline scenarios](../01-lead-to-crm-automation/evidence/OFFLINE-SCENARIOS.md). These checks do not complete the personal review or live HubSpot integration above.
 

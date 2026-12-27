@@ -28,6 +28,15 @@ jobs:
         run: python -m unittest discover -s 02-crm-data-quality/tests -v
       - name: Verify local application and review audit trail
         run: python -m unittest discover -s 04-local-demo/tests -v
+      - name: Check rendered dashboard in Chrome
+        run: python scripts/check_dashboard_browser.py --screenshots "$RUNNER_TEMP/crm-dashboard-screenshots"
+      - name: Preserve synthetic dashboard screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: crm-dashboard-screenshots
+          path: ${{ runner.temp }}/crm-dashboard-screenshots/*.png
+          retention-days: 1
+          if-no-files-found: error
       - name: Validate output snapshots
         run: |
           python - <<'PY'

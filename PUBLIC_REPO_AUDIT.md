@@ -22,7 +22,7 @@
 - AI assistance contributed to code, fictional data, documentation and suggested review actions. The [personal review log](docs/MANUAL_REVIEW.md) has not been completed.
 - No original client data, real credentials or paid CRM implementation are presented. A current-file string scan cannot establish what was present throughout the full Git history.
 
-- The dashboard is a local, single-user demo. Its review history is not a production security audit log. The HTTP tests verify the routes and stored decisions; visual browser verification remains outstanding.
+- The dashboard is a local, single-user demo. Its review history is not a production security audit log. The HTTP tests verify the routes and stored decisions; the browser smoke test checks the rendered interface and interaction flow when run on a Chrome-enabled runner. Review the candidate's Actions run for its outcome.
 
 ## Recruiter assessment of the evidence
 

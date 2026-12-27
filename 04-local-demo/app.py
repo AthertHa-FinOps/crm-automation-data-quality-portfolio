@@ -288,7 +288,14 @@ class Handler(BaseHTTPRequestHandler):
             self.error_page(403, "Use the local dashboard address.")
             return
         app = self.server.app
-        parsed = urlsplit(self.path)
+        try:
+            parsed = urlsplit(self.path)
+        except ValueError:
+            self.error_page(400, "Invalid request target.")
+            return
+        if not self.path.startswith("/") or parsed.scheme or parsed.netloc:
+            self.error_page(400, "Invalid request target.")
+            return
         try:
             params = parse_qs(parsed.query, max_num_fields=20)
         except ValueError:
