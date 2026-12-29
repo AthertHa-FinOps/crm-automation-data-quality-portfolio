@@ -16,6 +16,10 @@ This portfolio compares 700 source leads with a 733-row CRM export. The Python s
 
 The operations exercise uses eight fictional cases and prewritten recommendations. The rules flag disagreements for review; they do not approve records or call an AI model. The CRM dashboard remains available separately.
 
+## Combined operations and response review
+
+The [business operations and response review workbench](https://github.com/AthertHa-FinOps/AI-Output-Evaluation-Content-Accuracy-Review) connects the eight fictional operations cases in this repository with the existing English–Spanish response-review exercises. It displays the original source and observed record, accepts a review decision on the simulated recommendation and shows the rule comparison after the first decision. The [integration guide](https://github.com/AthertHa-FinOps/AI-Output-Evaluation-Content-Accuracy-Review/blob/c5b563cc749770832634ddf9ea1b8b770a963a68/ai-evaluation/local-review/OPERATIONS_INTEGRATION.md) explains how to reproduce the combined review locally. The CRM dashboard below remains a separate way to inspect the contact reconciliation.
+
 ## Run the local demo
 
 From the repository root, with Python 3.10 or later:
