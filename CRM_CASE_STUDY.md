@@ -46,6 +46,6 @@ The [offline lead-intake tests](01-lead-to-crm-automation/evidence/OFFLINE-SCENA
 
 ## Connection to my work
 
-At HOOPP (June 2005 to June 2008), I worked as a contract Project Associate / Analyst in QRM on successive pension-system defect-remediation projects related to a migration. I checked affected accounts, recalculated pension figures, compared records with pension payments and took part in peer review. In later real estate transaction work, I checked agreements, amendments and supporting documents against each other before deadlines.
+At HOOPP (June 2005 to June 2008), I worked as a Project Analyst (Contract) in QRM on successive pension-system defect-remediation projects related to a migration. I checked affected accounts, recalculated pension figures, compared records with pension payments and took part in peer review. In later real estate transaction work, I checked agreements, amendments and supporting documents against each other before deadlines.
 
 The case study applies that approach to record comparison and exception handling in a fictional CRM. It is not paid CRM administration. The [manager brief](docs/OPERATIONS_BRIEF.md) summarizes the controls and suggested review order; the [data standards and SOP](docs/DATA_STANDARDS.md) explain who should approve a correction. The [walkthrough outline](docs/INTERVIEW_WALKTHROUGH.md) follows the source record, its CRM counterpart and the resulting flag. No contact cleanup has been carried out.

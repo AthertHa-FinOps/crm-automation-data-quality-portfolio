@@ -1,8 +1,20 @@
-# CRM automation and contact-data reconciliation
+# CRM automation, data quality and operations review
 
 Hans Atherton | Self-directed work sample | Fictional records
 
 This portfolio compares 700 source leads with a 733-row CRM export. The Python script flags possible duplicates, inconsistent contact details and missing information. It preserves the original records and links to the source row when there is exactly one normalized email match.
+
+## Work samples
+
+| Area | What to inspect |
+|---|---|
+| CRM data quality and master data | [Record matching, duplicate candidates and field conflicts](02-crm-data-quality/README.md) |
+| Back-office operations and exception review | [Local review queue, source comparison and decision history](04-local-demo/README.md) |
+| Document review and financial reconciliation | [Document versions, signatures and invoice discrepancies](02-crm-data-quality/OPERATIONS_REVIEW.md) |
+| Onboarding and compliance support | [Missing evidence and recorded-information checks](02-crm-data-quality/OPERATIONS_REVIEW.md) |
+| QA, UAT and automated recommendation review | [Acceptance scenarios and regression tests](02-crm-data-quality/tests/test_operations_review.py) |
+
+The operations exercise uses eight fictional cases and prewritten recommendations. The rules flag disagreements for review; they do not approve records or call an AI model. The CRM dashboard remains available separately.
 
 ## Run the local demo
 
@@ -50,9 +62,9 @@ A separate [n8n prototype](01-lead-to-crm-automation/README.md) received a ficti
 
 At HOOPP (June 2005 to June 2008), I was a Project Analyst (Contract) in QRM, working on pension-system defect remediation related to a migration. I audited affected accounts, recalculated pension figures, compared records with payments to pensioners and worked through peer review.
 
-Since 2012, my real estate work has involved checking agreements, amendments, identity documents and financial records, then resolving discrepancies before deadlines. The portfolio applies similar review principles to fictional CRM data. It does not represent paid CRM administration.
+My real estate work since 2012 has involved checking agreements, amendments, identity documents and financial records, then resolving discrepancies before deadlines. The portfolio applies similar review principles to fictional CRM data. It does not represent paid CRM administration.
 
-AI assisted with the fictional dataset, scripts, proposed actions and documentation. The automated tests can be rerun. The sample case dispositions have not been independently adjudicated by me, and no real customer data, approved CRM corrections or live HubSpot deployment are included.
+AI assisted with the fictional datasets, scripts, proposed actions and documentation. The automated tests can be rerun. The sample case dispositions have not been independently adjudicated by me, and no real customer data, approved CRM corrections or live HubSpot deployment are included.
 
 ## Reproduce the results
 
