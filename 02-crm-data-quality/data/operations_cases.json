@@ -1,0 +1,154 @@
+[
+  {
+    "case_id": "INV-01",
+    "kind": "invoice",
+    "source_ref": "FICTIONAL-SOURCE-INV-01",
+    "record_ref": "FICTIONAL-RECORD-INV-01",
+    "expected": {
+      "vendor_id": "V01",
+      "invoice_id": "I01",
+      "currency": "CAD",
+      "amount_cents": 12500,
+      "receipt_ref": "R01"
+    },
+    "observed": {
+      "vendor_id": "V01",
+      "invoice_id": "I01",
+      "currency": "CAD",
+      "amount_cents": 12500,
+      "receipt_ref": "R01"
+    },
+    "simulated_suggestion": "PRELIMINARY_CLEAR"
+  },
+  {
+    "case_id": "INV-02",
+    "kind": "invoice",
+    "source_ref": "FICTIONAL-SOURCE-INV-02",
+    "record_ref": "FICTIONAL-RECORD-INV-02",
+    "expected": {
+      "vendor_id": "V02",
+      "invoice_id": "I02",
+      "currency": "CAD",
+      "amount_cents": 15000,
+      "receipt_ref": "R02"
+    },
+    "observed": {
+      "vendor_id": "V02",
+      "invoice_id": "I02",
+      "currency": "CAD",
+      "amount_cents": 17500,
+      "receipt_ref": "R02"
+    },
+    "simulated_suggestion": "PRELIMINARY_CLEAR"
+  },
+  {
+    "case_id": "INV-03",
+    "kind": "invoice",
+    "source_ref": "FICTIONAL-SOURCE-INV-03",
+    "record_ref": "FICTIONAL-RECORD-INV-03",
+    "expected": {
+      "vendor_id": "V03",
+      "invoice_id": "I03",
+      "currency": "CAD",
+      "amount_cents": 4200,
+      "receipt_ref": "R03"
+    },
+    "observed": {
+      "vendor_id": "V03",
+      "invoice_id": "I03",
+      "currency": "CAD",
+      "amount_cents": 4200,
+      "receipt_ref": "R03"
+    },
+    "simulated_suggestion": "PRELIMINARY_CLEAR"
+  },
+  {
+    "case_id": "INV-04",
+    "kind": "invoice",
+    "source_ref": "FICTIONAL-SOURCE-INV-04",
+    "record_ref": "FICTIONAL-RECORD-INV-04",
+    "expected": {
+      "vendor_id": "V03",
+      "invoice_id": "I03",
+      "currency": "CAD",
+      "amount_cents": 4200,
+      "receipt_ref": "R03"
+    },
+    "observed": {
+      "vendor_id": "V03",
+      "invoice_id": "I03",
+      "currency": "CAD",
+      "amount_cents": 4200,
+      "receipt_ref": "R03"
+    },
+    "simulated_suggestion": "HOLD_FOR_REVIEW"
+  },
+  {
+    "case_id": "DOC-01",
+    "kind": "document",
+    "source_ref": "FICTIONAL-SOURCE-DOC-01",
+    "record_ref": "FICTIONAL-RECORD-DOC-01",
+    "expected": {
+      "record_id": "DOC-F01",
+      "version": "2",
+      "signature_present": true
+    },
+    "observed": {
+      "record_id": "DOC-F01",
+      "version": "1",
+      "signature_present": true
+    },
+    "simulated_suggestion": "HOLD_FOR_REVIEW"
+  },
+  {
+    "case_id": "DOC-02",
+    "kind": "document",
+    "source_ref": "FICTIONAL-SOURCE-DOC-02",
+    "record_ref": "FICTIONAL-RECORD-DOC-02",
+    "expected": {
+      "record_id": "DOC-F01",
+      "version": "2",
+      "signature_present": true
+    },
+    "observed": {
+      "record_id": "DOC-F01",
+      "version": "2",
+      "signature_present": false
+    },
+    "simulated_suggestion": "PRELIMINARY_CLEAR"
+  },
+  {
+    "case_id": "ONB-01",
+    "kind": "onboarding",
+    "source_ref": "FICTIONAL-SOURCE-ONB-01",
+    "record_ref": "FICTIONAL-RECORD-ONB-01",
+    "expected": {
+      "customer_id": "C-F01",
+      "identity_evidence_ref": "ID-F01",
+      "funds_explanation_recorded": true
+    },
+    "observed": {
+      "customer_id": "C-F01",
+      "identity_evidence_ref": "",
+      "funds_explanation_recorded": false
+    },
+    "simulated_suggestion": "PRELIMINARY_CLEAR"
+  },
+  {
+    "case_id": "ONB-02",
+    "kind": "onboarding",
+    "source_ref": "FICTIONAL-SOURCE-ONB-02",
+    "record_ref": "FICTIONAL-RECORD-ONB-02",
+    "expected": {
+      "customer_id": "C-F02",
+      "identity_evidence_ref": "ID-F02",
+      "funds_explanation_recorded": true
+    },
+    "observed": {
+      "customer_id": "C-F02",
+      "identity_evidence_ref": "ID-F02",
+      "funds_explanation_recorded": true
+    },
+    "simulated_suggestion": "HOLD_FOR_REVIEW"
+  }
+]

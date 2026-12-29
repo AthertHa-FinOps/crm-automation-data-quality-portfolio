@@ -47,6 +47,10 @@ The analysis uses the Python 3.10+ standard library. GitHub Actions also runs th
 
 Define the source of truth and matching rules before changing a record. [Data standards and a proposed operating procedure](../docs/DATA_STANDARDS.md) describe how a coordinator would investigate exceptions and seek authorization. The script flags duplicate email groups while preserving all their records. A source mismatch warrants investigation, since a valid CRM record could differ from an extract. Confirm invalid addresses and conflicting source values before any merge or update.
 
+## Additional operations exercise
+
+The [document and financial operations review](OPERATIONS_REVIEW.md) uses the same preserve-and-verify approach for fictional invoices, documents and onboarding records. It compares prewritten recommendations against explicit rules and leaves all human decisions pending.
+
 ## Limits
 
 AI tools contributed to generated code, synthetic data and documentation. The runnable scripts and tests do not demonstrate paid CRM administration, independent professional software engineering or live HubSpot deployment.
